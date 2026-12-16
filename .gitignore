@@ -18,7 +18,7 @@ agents.md
 
 .cursor
 
-src/migrations 
+
 # Playwright
 node_modules/
 /test-results/
