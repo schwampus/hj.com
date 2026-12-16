@@ -201,7 +201,7 @@ export interface Page {
       | null;
     media?: (number | null) | Media;
   };
-  layout: (CallToActionBlock | ContentBlock | MediaBlock | ArchiveBlock | FormBlock)[];
+  layout: (CallToActionBlock | ContentBlock | MediaBlock | ArchiveBlock | FormBlock | FeaturedProjectsBlock)[];
   meta?: {
     title?: string | null;
     /**
@@ -774,13 +774,48 @@ export interface Form {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FeaturedProjectsBlock".
+ */
+export interface FeaturedProjectsBlock {
+  heading?: string | null;
+  projects: (number | Project)[];
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'featuredProjects';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "projects".
  */
 export interface Project {
   id: number;
   title: string;
-  heroImage?: (number | null) | Media;
-  content: {
+  projectType: ('web-app' | 'website' | 'mobile-app' | 'school' | 'client-work' | 'video-production' | 'freelance')[];
+  heroMedia?: (number | null) | Media;
+  thumbnail?: (number | null) | Media;
+  projectIntro?: string | null;
+  techStack?:
+    | (
+        | 'react'
+        | 'javascript'
+        | 'typescript'
+        | 'ongodb'
+        | 'mysql'
+        | 'postgres'
+        | 'docker'
+        | 'svelte'
+        | 'vue'
+        | 'vite'
+        | 'react-native'
+        | 'editing'
+        | 'filming'
+        | 'drone-flying'
+        | 'team-managment'
+      )[]
+    | null;
+  demoUrl?: string | null;
+  githubRepo?: string | null;
+  mainText: {
     root: {
       type: string;
       children: {
@@ -795,8 +830,22 @@ export interface Project {
     };
     [k: string]: unknown;
   };
-  relatedPosts?: (number | Project)[] | null;
-  categories?: (number | Category)[] | null;
+  reflectionText?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  gallery?: (number | Media)[] | null;
   meta?: {
     title?: string | null;
     /**
@@ -806,13 +855,7 @@ export interface Project {
     description?: string | null;
   };
   publishedAt?: string | null;
-  authors?: (number | User)[] | null;
-  populatedAuthors?:
-    | {
-        id?: string | null;
-        name?: string | null;
-      }[]
-    | null;
+  relatedProjects?: (number | Project)[] | null;
   /**
    * When enabled, the slug will auto-generate from the title field on save and autosave.
    */
@@ -1096,6 +1139,7 @@ export interface PagesSelect<T extends boolean = true> {
         mediaBlock?: T | MediaBlockSelect<T>;
         archive?: T | ArchiveBlockSelect<T>;
         formBlock?: T | FormBlockSelect<T>;
+        featuredProjects?: T | FeaturedProjectsBlockSelect<T>;
       };
   meta?:
     | T
@@ -1192,6 +1236,16 @@ export interface FormBlockSelect<T extends boolean = true> {
   form?: T;
   enableIntro?: T;
   introContent?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FeaturedProjectsBlock_select".
+ */
+export interface FeaturedProjectsBlockSelect<T extends boolean = true> {
+  heading?: T;
+  projects?: T;
   id?: T;
   blockName?: T;
 }
@@ -1360,10 +1414,16 @@ export interface UsersSelect<T extends boolean = true> {
  */
 export interface ProjectsSelect<T extends boolean = true> {
   title?: T;
-  heroImage?: T;
-  content?: T;
-  relatedPosts?: T;
-  categories?: T;
+  projectType?: T;
+  heroMedia?: T;
+  thumbnail?: T;
+  projectIntro?: T;
+  techStack?: T;
+  demoUrl?: T;
+  githubRepo?: T;
+  mainText?: T;
+  reflectionText?: T;
+  gallery?: T;
   meta?:
     | T
     | {
@@ -1372,13 +1432,7 @@ export interface ProjectsSelect<T extends boolean = true> {
         description?: T;
       };
   publishedAt?: T;
-  authors?: T;
-  populatedAuthors?:
-    | T
-    | {
-        id?: T;
-        name?: T;
-      };
+  relatedProjects?: T;
   generateSlug?: T;
   slug?: T;
   updatedAt?: T;
