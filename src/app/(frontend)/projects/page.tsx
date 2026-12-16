@@ -100,5 +100,5 @@ export default async function ProjectsPage() {
 }
 
 export const metadata = {
-  title: `${SITE_NAME} | Projects `,
+  title: `${SITE_NAME} - Projects`,
 }
