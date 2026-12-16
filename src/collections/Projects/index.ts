@@ -14,7 +14,7 @@ import { Banner } from '../../blocks/Banner/config'
 import { Code } from '../../blocks/Code/config'
 import { MediaBlock } from '../../blocks/MediaBlock/config'
 import { generatePreviewPath } from '../../utilities/generatePreviewPath'
-import { revalidateDelete, revalidatePost } from './hooks/revalidatePost'
+import { revalidateProject, revalidateProjectDelete } from './hooks/revalidateProject'
 
 import {
   MetaDescriptionField,
@@ -242,8 +242,8 @@ export const Projects: CollectionConfig<'projects'> = {
     slugField(),
   ],
   hooks: {
-    afterChange: [revalidatePost],
-    afterDelete: [revalidateDelete],
+    afterChange: [revalidateProject],
+    afterDelete: [revalidateProjectDelete],
   },
   versions: {
     drafts: {
