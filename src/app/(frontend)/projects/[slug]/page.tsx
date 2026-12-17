@@ -14,6 +14,9 @@ import { LivePreviewListener } from '@/components/LivePreviewListener'
 
 import { getLabel, projectTypeOptions, techStackOptions } from '@/collections/Projects/options'
 
+import Link from 'next/link'
+import { CaretLeftIcon } from '@phosphor-icons/react/dist/ssr'
+
 export async function generateStaticParams() {
   const payload = await getPayload({ config: configPromise })
   const projects = await payload.find({
@@ -60,6 +63,13 @@ export default async function Project({ params: paramsPromise }: Args) {
       {draft && <LivePreviewListener />}
 
       <div className="container">
+        <Link
+          href="/projects"
+          aria-label="Back to projects"
+          className="flex justify-center items-center size-12 rounded-full  bg-amber-500 hover:opacity-80"
+        >
+          <CaretLeftIcon weight="bold" />
+        </Link>
         <Media resource={project.heroMedia} />
         <h1 className="text-4xl font-bold my-8">{project.title}</h1>
         <p className="text-lg mb-8">{project.projectIntro}</p>
