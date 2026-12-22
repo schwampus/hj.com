@@ -8,11 +8,20 @@ import React, { cache } from 'react'
 import RichText from '@/components/RichText'
 
 import { Media } from '@/components/Media'
+import { Button } from '@/components/ui/button'
 import { generateMeta } from '@/utilities/generateMeta'
 import PageClient from './page.client'
 import { LivePreviewListener } from '@/components/LivePreviewListener'
 
-import { getLabel, projectTypeOptions, techStackOptions } from '@/collections/Projects/options'
+import {
+  getLabel,
+  getColor,
+  projectTypeOptions,
+  techStackOptions,
+} from '@/collections/Projects/options'
+
+import Link from 'next/link'
+import { CaretLeftIcon, GithubLogoIcon, ArrowUpRightIcon } from '@phosphor-icons/react/dist/ssr'
 
 export async function generateStaticParams() {
   const payload = await getPayload({ config: configPromise })
@@ -60,21 +69,77 @@ export default async function Project({ params: paramsPromise }: Args) {
       {draft && <LivePreviewListener />}
 
       <div className="container">
+        <Link
+          href="/projects"
+          aria-label="Back to projects"
+          className="flex justify-center items-center size-12 rounded-full bg-primary text-primary-foreground hover:opacity-80"
+        >
+          <CaretLeftIcon weight="bold" />
+        </Link>
+        <header className="grid md:grid-cols-2 gap-12 mt-8">
+          <div>
+            <p className="text-xs uppercase tracking-wide text-muted-foreground">
+              {project.projectType?.map((type) => getLabel(projectTypeOptions, type)).join(' · ')}
+            </p>
+
+            <h1 className="text-4xl md:text-6xl tracking-tight leading-none font-bold mt-2 mb-6">
+              {project.title}
+            </h1>
+            <ul className="flex mt-4 flex-wrap gap-1.5">
+              {project.techStack?.map((tech) => {
+                const color = getColor(techStackOptions, tech)
+                return (
+                  <li
+                    key={tech}
+                    className="rounded-full border border-border px-3 py-1 text-sm"
+                    style={{
+                      color: `color-mix(in oklch, ${color} 35%, white)`,
+                      textShadow: `0 0 2px ${color}, 0 0 10px ${color}`,
+                      boxShadow: `0 0 8px color-mix(in oklch, ${color} 50%, transparent), inset 0 0 6px  color-mix(in oklch, ${color} 50%, transparent)`,
+                      borderColor: '#fff',
+                      backgroundColor: `color-mix(in oklch, ${color} 4%, transparent)`,
+                    }}
+                  >
+                    {getLabel(techStackOptions, tech)}
+                  </li>
+                )
+              })}
+            </ul>
+            <div className="flex gap-3 my-10">
+              {project.demoUrl && (
+                <Button
+                  asChild
+                  size="lg"
+                  className="rounded-none uppercase tracking-wider font-semibold transition-transform shadow-[4px_4px_0_0_var(--muted)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none"
+                >
+                  <a href={project.demoUrl} target="_blank" rel="noopener noreferrer">
+                    Live Demo <ArrowUpRightIcon weight="bold" />
+                  </a>
+                </Button>
+              )}
+              {project.githubRepo && (
+                <Button
+                  asChild
+                  variant="outline"
+                  size="lg"
+                  className="rounded-none uppercase tracking-wider font-semibold transition-transform hover:translate-x-1 hover:translate-y-1 hover:shadow-none shadow-[4px_4px_0_0_var(--muted)]"
+                >
+                  <a href={project.githubRepo} target="_blank" rel="noopener noreferrer">
+                    Github Repo <GithubLogoIcon weight="bold" />
+                  </a>
+                </Button>
+              )}
+            </div>
+          </div>
+          <div className="mt-10 space-y-8">
+            {project.projectIntro?.split('\n\n').map((paragraph, i) => (
+              <p key={i} className="text-md">
+                {paragraph}
+              </p>
+            ))}
+          </div>
+        </header>
         <Media resource={project.heroMedia} />
-        <h1 className="text-4xl font-bold my-8">{project.title}</h1>
-        <p className="text-lg mb-8">{project.projectIntro}</p>
-        <ul className="flex gap-2">
-          {project.projectType?.map((type) => (
-            <li key={type}>{getLabel(projectTypeOptions, type)}</li>
-          ))}
-        </ul>
-        <ul className="flex gap-2">
-          {project.techStack?.map((tech) => (
-            <li key={tech}>{getLabel(techStackOptions, tech)}</li>
-          ))}
-        </ul>
-        {project.demoUrl && <a href={project.demoUrl}>Live demo</a>}
-        {project.githubRepo && <a href={project.githubRepo}>Project Repo on Github</a>}
 
         <RichText data={project.mainText} enableGutter={false} />
 

@@ -60,9 +60,7 @@ export default async function ProjectsPage() {
                     <Link href={`/projects/${project.slug}`}>{project.title}</Link>
                   </h2>
                 </div>
-                <p className="text-sm mt-2 text-muted-foreground line-clamp-3">
-                  {project.projectIntro}
-                </p>
+                <p className="text-sm mt-2 text-foreground line-clamp-3">{project.projectIntro}</p>
                 <ul className="flex mt-4 flex-wrap gap-1.5">
                   {project.techStack?.map((tech) => (
                     <li
