@@ -8,6 +8,7 @@ import React, { cache } from 'react'
 import RichText from '@/components/RichText'
 
 import { Media } from '@/components/Media'
+import { Button } from '@/components/ui/button'
 import { generateMeta } from '@/utilities/generateMeta'
 import PageClient from './page.client'
 import { LivePreviewListener } from '@/components/LivePreviewListener'
@@ -20,7 +21,7 @@ import {
 } from '@/collections/Projects/options'
 
 import Link from 'next/link'
-import { CaretLeftIcon } from '@phosphor-icons/react/dist/ssr'
+import { CaretLeftIcon, GithubLogoIcon, ArrowUpRightIcon } from '@phosphor-icons/react/dist/ssr'
 
 export async function generateStaticParams() {
   const payload = await getPayload({ config: configPromise })
@@ -75,7 +76,7 @@ export default async function Project({ params: paramsPromise }: Args) {
         >
           <CaretLeftIcon weight="bold" />
         </Link>
-        <header className="grid md:grid-cols-2 gap-12">
+        <header className="grid md:grid-cols-2 gap-12 mt-8">
           <div>
             <p className="text-xs uppercase tracking-wide text-muted-foreground">
               {project.projectType?.map((type) => getLabel(projectTypeOptions, type)).join(' · ')}
@@ -104,11 +105,38 @@ export default async function Project({ params: paramsPromise }: Args) {
                 )
               })}
             </ul>
-            {project.demoUrl && <a href={project.demoUrl}>Live demo</a>}
-            {project.githubRepo && <a href={project.githubRepo}>Project Repo on Github</a>}
+            <div className="flex gap-3 my-10">
+              {project.demoUrl && (
+                <Button
+                  asChild
+                  size="lg"
+                  className="rounded-none uppercase tracking-wider font-semibold transition-transform shadow-[4px_4px_0_0_var(--muted)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none"
+                >
+                  <a href={project.demoUrl} target="_blank" rel="noopener noreferrer">
+                    Live Demo <ArrowUpRightIcon weight="bold" />
+                  </a>
+                </Button>
+              )}
+              {project.githubRepo && (
+                <Button
+                  asChild
+                  variant="outline"
+                  size="lg"
+                  className="rounded-none uppercase tracking-wider font-semibold transition-transform hover:translate-x-1 hover:translate-y-1 hover:shadow-none shadow-[4px_4px_0_0_var(--muted)]"
+                >
+                  <a href={project.githubRepo} target="_blank" rel="noopener noreferrer">
+                    Github Repo <GithubLogoIcon weight="bold" />
+                  </a>
+                </Button>
+              )}
+            </div>
           </div>
-          <div>
-            <p className="text-lg mb-8">{project.projectIntro}</p>
+          <div className="mt-10 space-y-8">
+            {project.projectIntro?.split('\n\n').map((paragraph, i) => (
+              <p key={i} className="text-md">
+                {paragraph}
+              </p>
+            ))}
           </div>
         </header>
         <Media resource={project.heroMedia} />

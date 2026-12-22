@@ -13,6 +13,8 @@ export const techStackOptions = [
   { label: 'React', value: 'react', color: '#61DAFB' },
   { label: 'HTML', value: 'html', color: '#E34F26' },
   { label: 'CSS', value: 'css', color: '#663399' },
+  { label: 'Tailwind', value: 'tailwind', color: '#06B6D4' },
+  { label: 'Payload CMS', value: 'payload', color: '#fff' },
   { label: 'JavaScript', value: 'javascript', color: '#F7DF1E' },
   { label: 'TypeScript', value: 'typescript', color: '#3178C6' },
   { label: 'MongoDB', value: 'mongodb', color: '#47A248' },

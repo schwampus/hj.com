@@ -808,6 +808,8 @@ export interface Project {
         | 'react'
         | 'html'
         | 'css'
+        | 'tailwind'
+        | 'payload'
         | 'javascript'
         | 'typescript'
         | 'mongodb'
