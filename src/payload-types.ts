@@ -790,16 +790,27 @@ export interface FeaturedProjectsBlock {
 export interface Project {
   id: number;
   title: string;
-  projectType: ('web-app' | 'website' | 'mobile-app' | 'school' | 'client-work' | 'video-production' | 'freelance')[];
+  projectType: (
+    | 'web-app'
+    | 'website'
+    | 'mobile-app'
+    | 'school'
+    | 'hobby'
+    | 'client-work'
+    | 'video-production'
+    | 'freelance'
+  )[];
   heroMedia?: (number | null) | Media;
   thumbnail?: (number | null) | Media;
   projectIntro?: string | null;
   techStack?:
     | (
         | 'react'
+        | 'html'
+        | 'css'
         | 'javascript'
         | 'typescript'
-        | 'ongodb'
+        | 'mongodb'
         | 'mysql'
         | 'postgres'
         | 'docker'
@@ -810,7 +821,7 @@ export interface Project {
         | 'editing'
         | 'filming'
         | 'drone-flying'
-        | 'team-managment'
+        | 'team-management'
       )[]
     | null;
   demoUrl?: string | null;

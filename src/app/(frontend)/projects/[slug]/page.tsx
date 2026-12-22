@@ -12,7 +12,12 @@ import { generateMeta } from '@/utilities/generateMeta'
 import PageClient from './page.client'
 import { LivePreviewListener } from '@/components/LivePreviewListener'
 
-import { getLabel, projectTypeOptions, techStackOptions } from '@/collections/Projects/options'
+import {
+  getLabel,
+  getColor,
+  projectTypeOptions,
+  techStackOptions,
+} from '@/collections/Projects/options'
 
 import Link from 'next/link'
 import { CaretLeftIcon } from '@phosphor-icons/react/dist/ssr'
@@ -66,25 +71,47 @@ export default async function Project({ params: paramsPromise }: Args) {
         <Link
           href="/projects"
           aria-label="Back to projects"
-          className="flex justify-center items-center size-12 rounded-full  bg-amber-500 hover:opacity-80"
+          className="flex justify-center items-center size-12 rounded-full bg-primary text-primary-foreground hover:opacity-80"
         >
           <CaretLeftIcon weight="bold" />
         </Link>
+        <header className="grid md:grid-cols-2 gap-12">
+          <div>
+            <p className="text-xs uppercase tracking-wide text-muted-foreground">
+              {project.projectType?.map((type) => getLabel(projectTypeOptions, type)).join(' · ')}
+            </p>
+
+            <h1 className="text-4xl md:text-6xl tracking-tight leading-none font-bold mt-2 mb-6">
+              {project.title}
+            </h1>
+            <ul className="flex mt-4 flex-wrap gap-1.5">
+              {project.techStack?.map((tech) => {
+                const color = getColor(techStackOptions, tech)
+                return (
+                  <li
+                    key={tech}
+                    className="rounded-full border border-border px-3 py-1 text-sm"
+                    style={{
+                      color: `color-mix(in oklch, ${color} 35%, white)`,
+                      textShadow: `0 0 2px ${color}, 0 0 10px ${color}`,
+                      boxShadow: `0 0 8px color-mix(in oklch, ${color} 50%, transparent), inset 0 0 6px  color-mix(in oklch, ${color} 50%, transparent)`,
+                      borderColor: '#fff',
+                      backgroundColor: `color-mix(in oklch, ${color} 4%, transparent)`,
+                    }}
+                  >
+                    {getLabel(techStackOptions, tech)}
+                  </li>
+                )
+              })}
+            </ul>
+            {project.demoUrl && <a href={project.demoUrl}>Live demo</a>}
+            {project.githubRepo && <a href={project.githubRepo}>Project Repo on Github</a>}
+          </div>
+          <div>
+            <p className="text-lg mb-8">{project.projectIntro}</p>
+          </div>
+        </header>
         <Media resource={project.heroMedia} />
-        <h1 className="text-4xl font-bold my-8">{project.title}</h1>
-        <p className="text-lg mb-8">{project.projectIntro}</p>
-        <ul className="flex gap-2">
-          {project.projectType?.map((type) => (
-            <li key={type}>{getLabel(projectTypeOptions, type)}</li>
-          ))}
-        </ul>
-        <ul className="flex gap-2">
-          {project.techStack?.map((tech) => (
-            <li key={tech}>{getLabel(techStackOptions, tech)}</li>
-          ))}
-        </ul>
-        {project.demoUrl && <a href={project.demoUrl}>Live demo</a>}
-        {project.githubRepo && <a href={project.githubRepo}>Project Repo on Github</a>}
 
         <RichText data={project.mainText} enableGutter={false} />
 
