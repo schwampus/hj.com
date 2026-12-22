@@ -22,6 +22,7 @@ import {
 
 import Link from 'next/link'
 import { CaretLeftIcon, GithubLogoIcon, ArrowUpRightIcon } from '@phosphor-icons/react/dist/ssr'
+import { TechPill } from '@/components/TechPill'
 
 export async function generateStaticParams() {
   const payload = await getPayload({ config: configPromise })
@@ -60,7 +61,7 @@ export default async function Project({ params: paramsPromise }: Args) {
   if (!project) return <PayloadRedirects url={url} />
 
   return (
-    <article className="pt-16 pb-16">
+    <article className="pt-2 pb-16">
       <PageClient />
 
       {/* Allows redirects for valid pages too */}
@@ -72,9 +73,12 @@ export default async function Project({ params: paramsPromise }: Args) {
         <Link
           href="/projects"
           aria-label="Back to projects"
-          className="flex justify-center items-center size-12 rounded-full bg-primary text-primary-foreground hover:opacity-80"
+          className="group flex justify-center items-center size-12 rounded-full bg-primary text-primary-foreground hover:opacity-80 active:scale-95 transition-transform group-hover:-translate-x-0.5"
         >
-          <CaretLeftIcon weight="bold" />
+          <CaretLeftIcon
+            weight="bold"
+            className="transition-transform group-hover:-translate-x-0.5"
+          />
         </Link>
         <header className="grid md:grid-cols-2 gap-12 mt-8">
           <div>
@@ -86,44 +90,20 @@ export default async function Project({ params: paramsPromise }: Args) {
               {project.title}
             </h1>
             <ul className="flex mt-4 flex-wrap gap-1.5">
-              {project.techStack?.map((tech) => {
-                const color = getColor(techStackOptions, tech)
-                return (
-                  <li
-                    key={tech}
-                    className="rounded-full border border-border px-3 py-1 text-sm"
-                    style={{
-                      color: `color-mix(in oklch, ${color} 35%, white)`,
-                      textShadow: `0 0 2px ${color}, 0 0 10px ${color}`,
-                      boxShadow: `0 0 8px color-mix(in oklch, ${color} 50%, transparent), inset 0 0 6px  color-mix(in oklch, ${color} 50%, transparent)`,
-                      borderColor: '#fff',
-                      backgroundColor: `color-mix(in oklch, ${color} 4%, transparent)`,
-                    }}
-                  >
-                    {getLabel(techStackOptions, tech)}
-                  </li>
-                )
-              })}
+              {project.techStack?.map((tech) => (
+                <TechPill key={tech} tech={tech} />
+              ))}
             </ul>
             <div className="flex gap-3 my-10">
               {project.demoUrl && (
-                <Button
-                  asChild
-                  size="lg"
-                  className="rounded-none uppercase tracking-wider font-semibold transition-transform shadow-[4px_4px_0_0_var(--muted)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none"
-                >
+                <Button asChild size="lg" shape="square">
                   <a href={project.demoUrl} target="_blank" rel="noopener noreferrer">
                     Live Demo <ArrowUpRightIcon weight="bold" />
                   </a>
                 </Button>
               )}
               {project.githubRepo && (
-                <Button
-                  asChild
-                  variant="outline"
-                  size="lg"
-                  className="rounded-none uppercase tracking-wider font-semibold transition-transform hover:translate-x-1 hover:translate-y-1 hover:shadow-none shadow-[4px_4px_0_0_var(--muted)]"
-                >
+                <Button asChild variant="outline" size="lg" shape="square">
                   <a href={project.githubRepo} target="_blank" rel="noopener noreferrer">
                     Github Repo <GithubLogoIcon weight="bold" />
                   </a>
