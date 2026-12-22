@@ -9,6 +9,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default: 'bg-primary text-primary-foreground shadow-sm hover:bg-primary/90',
+
         destructive: 'bg-destructive text-destructive-foreground shadow-xs hover:bg-destructive/90',
         outline:
           'border border-input bg-background shadow-xs hover:bg-accent hover:text-accent-foreground',
@@ -23,6 +24,12 @@ const buttonVariants = cva(
         lg: 'h-11 rounded-md px-8 has-[>svg]:px-4',
         icon: 'size-10',
       },
+      shape: {
+        default: '',
+        square:
+          'rounded-none uppercase tracking-wider font-semibold transition-[color,box-shadow,transform] shadow-[4px_4px_0_0_var(--muted)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none',
+        shape: 'default',
+      },
     },
     defaultVariants: {
       variant: 'default',
@@ -32,18 +39,24 @@ const buttonVariants = cva(
 )
 
 export interface ButtonProps
-  extends React.ComponentProps<'button'>,
-    VariantProps<typeof buttonVariants> {
+  extends React.ComponentProps<'button'>, VariantProps<typeof buttonVariants> {
   asChild?: boolean
 }
 
-const Button: React.FC<ButtonProps> = ({ asChild = false, className, size, variant, ...props }) => {
+const Button: React.FC<ButtonProps> = ({
+  asChild = false,
+  className,
+  size,
+  variant,
+  shape,
+  ...props
+}) => {
   const Comp = asChild ? Slot : 'button'
 
   return (
     <Comp
       data-slot="button"
-      className={cn(buttonVariants({ variant, size, className }))}
+      className={cn(buttonVariants({ variant, size, shape, className }))}
       {...props}
     />
   )
